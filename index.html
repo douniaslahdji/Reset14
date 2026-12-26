@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RESET 14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>RESET 14</title>
+<style>
+:root{--cream:#f7f3eb;--paper:#fffdf8;--sage:#78927c;--sage-dark:#496650;--sage-light:#e6eee4;--pink:#e9c6cb;--pink-light:#f8e9eb;--ink:#29352d;--muted:#788078;--line:#e9e4da;--shadow:0 8px 28px rgba(65,76,62,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 20px 14px;display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:1.5px;font-weight:700}.subbrand{font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.pill{background:var(--sage-light);color:var(--sage-dark);border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}
+main{max-width:760px;margin:auto;padding:0 16px 24px}
+.hero{background:linear-gradient(135deg,#e6eee4,#f5e7e8);border-radius:25px;padding:22px;margin:4px 0 16px;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--sage-dark);font-weight:800}
+h1{font-family:Georgia,serif;font-size:30px;line-height:1.12;margin:8px 0}.hero p{color:#5e6c60;font-size:14px;line-height:1.5;margin:8px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffffb8;border-radius:15px;padding:11px}.stat strong{display:block;font-size:20px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}h2{font-family:Georgia,serif;font-size:21px;margin:0}h3{font-size:15px;margin:0 0 8px}
+.small{font-size:12px;color:var(--muted)}.progress{height:8px;background:#edf0e9;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{height:100%;display:block;background:var(--sage);border-radius:20px;width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted);font-weight:650}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;width:100%;min-width:0}textarea{min-height:70px;resize:vertical}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--sage);color:white;font-weight:700;cursor:pointer}button.secondary{background:var(--sage-light);color:var(--sage-dark)}button.pink{background:var(--pink-light);color:#885d65}button:active{transform:scale(.98)}
+.checkrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0ece4;font-size:14px}.checkrow:last-child{border:0}.checkrow input{width:19px;height:19px;accent-color:var(--sage)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:10px 0;border-radius:10px;background:#f2efe8;color:var(--ink);font-size:12px}.day.active{background:var(--sage);color:white}.day.done{outline:2px solid var(--pink)}
+.water{display:flex;flex-wrap:wrap;gap:7px}.drop{width:34px;height:34px;padding:0;border-radius:11px;background:#edf0e9;color:#819584}.drop.filled{background:#789caa;color:white}
+.meal{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece4}.meal:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf8ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:5}
+nav button{background:transparent;color:var(--muted);padding:8px 10px;font-size:11px;flex:1;max-width:120px}nav button.active{background:var(--sage-light);color:var(--sage-dark)}
+section.page{display:none}section.page.active{display:block}
+.tag{font-size:11px;background:var(--pink-light);color:#885d65;padding:5px 8px;border-radius:20px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mutedline{height:1px;background:var(--line);margin:13px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:650px){.stats{max-width:460px}.hero{padding:28px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">RESET 14</div><div class="subbrand">YOUR PERSONAL RESET</div></div><div class="pill" id="dateLabel">DAY 1 / 14</div></header>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div class="eyebrow">A little progress, every day</div><h1>Stronger, steadier,<br>more you.</h1><p>Two weeks of realistic habits, strength, nourishing meals and taking care of yourself. No perfection required.</p><div class="stats"><div class="stat"><strong>166 lb</strong><span>Starting weight</span></div><div class="stat"><strong>145 lb</strong><span>Long-term goal</span></div><div class="stat"><strong id="overall">0%</strong><span>Habits done</span></div></div></div>
+<div class="card"><div class="cardhead"><h2>Today at a glance</h2><span class="tag" id="workoutTag">Training day</span></div><div class="small" id="todayWorkout">Upper body</div><div class="progress"><i id="todayProgress"></i></div><div class="small" id="todayCount">0 of 8 habits completed</div><div class="actions"><button onclick="showPage('habits')">Open today's habits</button><button class="secondary" onclick="showPage('workouts')">View workout</button></div></div>
+<div class="card"><div class="cardhead"><h2>14-day calendar</h2><span class="small">Tap a day to view it</span></div><div class="days" id="calendar"></div></div>
+<div class="card"><h2>A gentle reminder</h2><p class="small" style="line-height:1.6">Eat enough, train with good form, rest when needed and keep going after imperfect days. Your period, hydration and digestion can affect scale weight.</p></div>
+</section>
+
+<section class="page" id="habits">
+<div class="card"><div class="cardhead"><h2>Daily habits</h2><span class="tag" id="habitDay">Day 1</span></div><p class="small">Tick these off as you go. Your progress is saved on this device.</p><div id="habitList"></div><div class="progress"><i id="habitProgress"></i></div><div class="small" id="habitCount"></div></div>
+<div class="card"><h2>Water tracker</h2><p class="small">Each glass is 250 ml. Aim for roughly 2–2.5 L, adjusting to thirst and activity.</p><div class="cardhead"><strong id="waterTotal">0.00 L</strong><span class="small" id="waterCount">0 / 10 glasses</span></div><div class="water" id="waterButtons"></div><div class="actions"><button class="secondary" onclick="changeWater(-1)">− Remove glass</button><button onclick="changeWater(1)">+ Add glass</button></div></div>
+<div class="card"><h2>Daily reflection</h2><div class="field"><label>How did today feel?</label><select id="mood"><option>Good and energetic</option><option>Okay</option><option>Tired</option><option>Stressed</option><option>Frequently exhausted or dizzy</option></select></div><div class="field"><label>Notes to yourself</label><textarea id="notes" placeholder="A win, a challenge, or something you're grateful for..."></textarea></div><button onclick="saveReflection()">Save reflection</button></div>
+</section>
+
+<section class="page" id="workouts">
+<div class="card"><div class="cardhead"><h2>Workout plan</h2><span class="tag" id="workoutDay">Day 1</span></div><h3 id="workoutTitle"></h3><p class="small" id="workoutDescription"></p><div id="exerciseList"></div><p class="small">Use comfortable weights and controlled form. Stop any movement that causes knee pain. If pain persists, get it assessed.</p></div>
+<div class="card"><h2>Weekly rhythm</h2><p class="small" style="line-height:1.8">Day 1: Upper body<br>Day 2: Glutes & hamstrings<br>Day 3: Active recovery<br>Day 4: Upper body & abs<br>Day 5: Lower body<br>Day 6–7: Recovery<br><br>Repeat for week two. Rest days count as part of the plan.</p></div>
+</section>
+
+<section class="page" id="food">
+<div class="card"><div class="cardhead"><h2>Nutrition dashboard</h2><span class="tag">Flexible targets</span></div><div class="grid2"><div class="stat"><strong>1,700–1,800</strong><span>Starting kcal estimate</span></div><div class="stat"><strong>110–130 g</strong><span>Protein target</span></div></div><p class="small">These are starting estimates, not strict limits. Adjust for hunger, energy, activity and progress. Don't compensate for meals or skip food to hit a number.</p></div>
+<div class="card"><h2>Log a meal</h2><div class="field"><label>Meal / food</label><input id="foodName" placeholder="e.g. chicken, rice and salad"></div><div class="grid2"><div class="field"><label>Calories (estimate)</label><input id="foodCalories" type="number" min="0" placeholder="450"></div><div class="field"><label>Protein (g)</label><input id="foodProtein" type="number" min="0" placeholder="35"></div></div><div class="field"><label>Meal type</label><select id="foodType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><button onclick="addMeal()">Add meal</button></div>
+<div class="card"><div class="cardhead"><h2>Today's food log</h2><span class="small" id="mealDate"></span></div><div class="stats"><div class="stat"><strong id="calTotal">0</strong><span>Calories</span></div><div class="stat"><strong id="proteinTotal">0 g</strong><span>Protein</span></div><div class="stat"><strong id="mealCount">0</strong><span>Entries</span></div></div><div id="mealList"></div></div>
+<div class="card"><h2>Simple meal ideas</h2><p class="small" style="line-height:1.8"><b>Breakfast:</b> eggs, avocado and toast; or Greek yogurt, berries and chia.<br><b>Lunch:</b> chicken, rice and cucumber salad; or lean beef, potatoes and vegetables.<br><b>Dinner:</b> shrimp pasta with zucchini; or salmon, sweet potato and asparagus.<br><b>Snack:</b> Greek yogurt, fruit, boiled eggs or almonds.</p></div></section>
+
+<section class="page" id="progress">
+<div class="card"><h2>Progress check-in</h2><p class="small">Record day 1 and day 14 in similar conditions. Measurements tell more than one scale reading.</p><div class="field"><label>Weight (lb)</label><input id="weight" type="number" step=".1" placeholder="166"></div><div class="field"><label>Waist (inches)</label><input id="waist" type="number" step=".1" placeholder="Optional"></div><div class="field"><label>Check-in note</label><textarea id="checkNote" placeholder="Energy, clothes fit, strength, mood..."></textarea></div><button onclick="saveCheckin()">Save check-in for this day</button></div>
+<div class="card"><h2>Saved check-ins</h2><div id="checkinList" class="small">No check-ins yet.</div></div>
+<div class="card"><h2>Your consistency</h2><div class="stats"><div class="stat"><strong id="completedDays">0</strong><span>Days with habits</span></div><div class="stat"><strong id="totalHabits">0</strong><span>Habits checked</span></div><div class="stat"><strong id="totalMeals">0</strong><span>Meals logged</span></div></div><div class="actions"><button class="secondary" onclick="exportData()">Export my data</button><button class="pink" onclick="resetData()">Reset all data</button></div></div>
+</section>
+</main>
+<nav><button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button><button data-page="habits" onclick="showPage('habits')">✓<br>Habits</button><button data-page="workouts" onclick="showPage('workouts')">✧<br>Workout</button><button data-page="food" onclick="showPage('food')">♡<br>Food</button><button data-page="progress" onclick="showPage('progress')">↗<br>Progress</button></nav>
+<footer>RESET 14 · Your pace is the right pace.</footer>
+<script>
+const KEY='reset14_v1';
+const blank=()=>({selectedDay:1,habits:{},water:{},reflections:{},meals:{},checkins:{}});
+let data=load();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function day(){return data.selectedDay||1}
+function arr(obj,d){return obj[d]||[]}
+const habits=['Eat 3 proper meals','Reach protein target (110–130 g)','Stay near my calorie estimate','Drink enough water','Get my steps in','Complete workout or recovery','Avoid mindless snacking','Aim for 7–9 hours sleep'];
+const plans=[
+['Upper body','Training day',['Shoulder press · 3 × 10','Lat pulldown · 3 × 12','Seated row · 3 × 12','Lateral raises · 3 × 12','Bicep curls · 3 × 12','Tricep pushdowns · 3 × 12']],
+['Glutes & hamstrings','Training day',['Hip thrusts · 3 × 12','Romanian deadlifts · 3 × 10','Hamstring curls · 3 × 12','Cable kickbacks · 3 × 12']],
+['Active recovery','Recovery',['Comfortable walk','Gentle stretching','Mobility work']],
+['Upper body & abs','Training day',['Chest press · 3 × 10','Lat pulldown · 3 × 12','Lateral raises · 3 × 12','Bicep curls · 3 × 12','Dead bugs · 3 × 10','Plank · 3 × 20–30 sec']],
+['Lower body','Training day',['Glute bridges · 3 × 12','Romanian deadlifts · 3 × 10','Hamstring curls · 3 × 12','Hip abduction · 3 × 15']],
+['Recovery day','Recovery',['Relaxed walk if comfortable','Gentle stretching','Rest']],
+['Recovery day','Recovery',['Relaxed walk if comfortable','Gentle stretching','Rest']]
+];
+function showPage(p){document.querySelectorAll('section.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
+function setDay(d){data.selectedDay=d;save()}
+function toggleHabit(i){let a=arr(data.habits,day()).slice();a.includes(i)?a=a.filter(x=>x!==i):a.push(i);data.habits[day()]=a;save()}
+function changeWater(n){data.water[day()]=Math.max(0,Math.min(16,(data.water[day()]||0)+n));save()}
+function saveReflection(){data.reflections[day()]={mood:document.getElementById('mood').value,notes:document.getElementById('notes').value};save();alert('Reflection saved on this device.')}
+function addMeal(){let name=document.getElementById('foodName').value.trim(),cal=Number(document.getElementById('foodCalories').value)||0,pro=Number(document.getElementById('foodProtein').value)||0,type=document.getElementById('foodType').value;if(!name){alert('Add a food or meal name first.');return}data.meals[day()]=[...(data.meals[day()]||[]),{name,cal,pro,type}];['foodName','foodCalories','foodProtein'].forEach(id=>document.getElementById(id).value='');save()}
+function removeMeal(i){data.meals[day()].splice(i,1);save()}
+function saveCheckin(){data.checkins[day()]={weight:document.getElementById('weight').value,waist:document.getElementById('waist').value,note:document.getElementById('checkNote').value};save();alert('Check-in saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reset14-progress.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Delete all RESET 14 data saved on this device? Export first if you want a backup.')){data=blank();save()}}
+function render(){
+ let d=day(),p=plans[(d-1)%7],done=arr(data.habits,d),water=data.water[d]||0,meals=data.meals[d]||[];
+ document.getElementById('dateLabel').textContent=`DAY ${d} / 14`;document.getElementById('todayWorkout').textContent=p[0];document.getElementById('workoutTag').textContent=p[1];document.getElementById('todayProgress').style.width=(done.length/8*100)+'%';document.getElementById('todayCount').textContent=`${done.length} of 8 habits completed`;document.getElementById('overall').textContent=Math.round(Object.values(data.habits).reduce((n,a)=>n+a.length,0)/112*100)+'%';
+ document.getElementById('calendar').innerHTML=Array.from({length:14},(_,i)=>{let x=i+1;return `<button class="day ${x===d?'active':''} ${arr(data.habits,x).length===8?'done':''}" onclick="setDay(${x})">${x}</button>`}).join('');
+ document.getElementById('habitDay').textContent='Day '+d;document.getElementById('habitList').innerHTML=habits.map((h,i)=>`<label class="checkrow"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i})"><span>${h}</span></label>`).join('');document.getElementById('habitProgress').style.width=(done.length/8*100)+'%';document.getElementById('habitCount').textContent=`${done.length} of 8 completed`;
+ document.getElementById('waterTotal').textContent=(water*.25).toFixed(2)+' L';document.getElementById('waterCount').textContent=`${water} / 10 glasses`;document.getElementById('waterButtons').innerHTML=Array.from({length:10},(_,i)=>`<button class="drop ${i<water?'filled':''}" onclick="data.water[${d}]=${i+1};save()">●</button>`).join('');
+ let r=data.reflections[d]||{};document.getElementById('mood').value=r.mood||'Okay';document.getElementById('notes').value=r.notes||'';
+ document.getElementById('workoutDay').textContent='Day '+d;document.getElementById('workoutTitle').textContent=p[0];document.getElementById('workoutDescription').textContent=p[1]==='Recovery'?'Recovery and gentle movement. Rest is productive.':'Strength session · Choose comfortable, controlled effort.';document.getElementById('exerciseList').innerHTML=p[2].map(x=>`<div class="checkrow">✧ &nbsp; ${x}</div>`).join('');
+ document.getElementById('mealDate').textContent='Day '+d;document.getElementById('calTotal').textContent=meals.reduce((n,m)=>n+m.cal,0).toLocaleString();document.getElementById('proteinTotal').textContent=meals.reduce((n,m)=>n+m.pro,0)+' g';document.getElementById('mealCount').textContent=meals.length;document.getElementById('mealList').innerHTML=meals.length?meals.map((m,i)=>`<div class="meal"><div><b>${escapeHtml(m.name)}</b><div class="small">${m.type} · ${m.pro} g protein</div></div><div style="text-align:right"><b>${m.cal} kcal</b><br><button class="pink" style="padding:5px 8px;margin-top:4px" onclick="removeMeal(${i})">Remove</button></div></div>`).join(''):'<p class="small">No meals logged yet.</p>';
+ let checks=Object.entries(data.checkins).sort((a,b)=>Number(a[0])-Number(b[0]));document.getElementById('checkinList').innerHTML=checks.length?checks.map(([k,v])=>`<div class="meal"><div><b>Day ${k}</b><div class="small">${escapeHtml(v.note||'No note')}</div></div><div>${v.weight?v.weight+' lb':''}<br>${v.waist?v.waist+' in':''}</div></div>`).join(''):'No check-ins yet.';
+ document.getElementById('completedDays').textContent=Object.values(data.habits).filter(a=>a.length>0).length;document.getElementById('totalHabits').textContent=Object.values(data.habits).reduce((n,a)=>n+a.length,0);document.getElementById('totalMeals').textContent=Object.values(data.meals).reduce((n,a)=>n+a.length,0);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
